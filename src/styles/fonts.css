@@ -1,0 +1,22 @@
+/* Self-hosted fonts. Only the weights the design system uses are loaded,
+   and only the latin / arabic subsets. */
+
+/* UI: Inter */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+
+/* Editorial: Source Serif 4 */
+@import '@fontsource/source-serif-4/latin-400.css';
+@import '@fontsource/source-serif-4/latin-400-italic.css';
+@import '@fontsource/source-serif-4/latin-600.css';
+@import '@fontsource/source-serif-4/latin-700.css';
+
+/* Code: JetBrains Mono */
+@import '@fontsource/jetbrains-mono/latin-400.css';
+
+/* Arabic: IBM Plex Sans Arabic */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';

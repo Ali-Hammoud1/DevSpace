@@ -1,0 +1,387 @@
+@import './fonts.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   DevSpace Editorial: design tokens
+   The single source of truth for colour, type, radius and shadow.
+   Component code only ever references these tokens. Dark Mode later
+   means overriding the colour values below, not touching components.
+   ------------------------------------------------------------------ */
+@theme static {
+  /* Colour: cool paper neutrals */
+  --color-bg: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-sunken: #f0f2f5;
+  --color-surface-raised: #ffffff;
+  --color-border: #e4e7ec;
+  --color-border-strong: #d0d5dd;
+  --color-border-control: #8993a4;
+  --color-text: #11151c;
+  --color-text-muted: #4a5260;
+  --color-text-subtle: #667085;
+
+  /* Colour: primary (indigo). Interactive emphasis only. */
+  --color-primary: #4c5bd4;
+  --color-primary-hover: #3e4bbf;
+  --color-primary-soft: #eef0ff;
+  --color-on-primary: #ffffff;
+
+  /* Colour: secondary (ink). Structural contrast: code, dark panels, footer. */
+  --color-secondary: #0e1220;
+  --color-secondary-raised: #171c2e;
+  --color-secondary-line: #2a3046;
+  --color-on-secondary: #f1f3f8;
+  --color-on-secondary-muted: #9aa3b5;
+
+  /* Colour: semantic states, never decoration */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+
+  /* Colour: tag tones. A fixed set of six used only to tell topics apart. */
+  --color-tag-sky-bg: #e8f1fd;
+  --color-tag-sky-fg: #1d4f91;
+  --color-tag-mint-bg: #e3f5ec;
+  --color-tag-mint-fg: #14663f;
+  --color-tag-lavender-bg: #eeeafb;
+  --color-tag-lavender-fg: #4b3a9e;
+  --color-tag-peach-bg: #fdebdd;
+  --color-tag-peach-fg: #8a3b0b;
+  --color-tag-rose-bg: #fce8ef;
+  --color-tag-rose-fg: #962b55;
+  --color-tag-amber-bg: #fbf1cc;
+  --color-tag-amber-fg: #765300;
+
+  /* Colour: code (follows the secondary ink) */
+  --color-code-bg: var(--color-secondary);
+  --color-code-text: #e2e8f0;
+  --color-code-dim: var(--color-on-secondary-muted);
+  --color-code-keyword: #a5b4fc;
+  --color-code-string: #86e3c0;
+
+  /* Typography: one family per role */
+  --font-sans:
+    'Inter', 'IBM Plex Sans Arabic', system-ui, ui-sans-serif, sans-serif;
+  --font-serif: 'Source Serif 4', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale: size / line-height */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 30px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 38px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 44px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 56px;
+
+  /* Geometry */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* No shadow by default: borders do the separating. Only floating
+     layers (menus, popovers, toasts) get this one, single-layer shadow. */
+  --shadow-*: initial;
+  --shadow-sm: 0 4px 12px color-mix(in srgb, var(--color-text) 10%, transparent);
+
+  /* Motion: short and functional */
+  --default-transition-duration: 150ms;
+}
+
+/* ------------------------------------------------------------------
+   Layout utilities
+   container-page: 1120px of content. container-read: 720px of content.
+   Both include their horizontal padding in max-width.
+   ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (min-width: 640px) {
+    padding-inline: 24px;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 32px;
+  }
+}
+
+@utility container-read {
+  width: 100%;
+  max-width: 768px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (min-width: 640px) {
+    padding-inline: 24px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Keeps anchored headings clear of the sticky header. */
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-primary-soft);
+  }
+
+  /* Native controls pick up the same text colour and font. */
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Popover surfaces (native Popover API, no JavaScript)
+   .modal is a centred dialog. .sheet is a bottom sheet on small
+   screens and a centred panel from `sm` up.
+   ------------------------------------------------------------------ */
+.modal,
+.sheet {
+  opacity: 1;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.modal:not(:popover-open),
+.sheet:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.modal::backdrop,
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.sheet {
+  margin: auto auto 0;
+  @media (min-width: 640px) {
+    margin: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Article reading experience
+   Source Serif 4 · 18px mobile / 20px desktop · line-height 1.75
+   Reading column 720px · paragraph spacing 1.25em
+   ------------------------------------------------------------------ */
+.article-body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    font-size: 20px;
+  }
+
+  > * + * {
+    margin-top: 1.25em;
+  }
+
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin-top: 2em;
+    font-size: 28px;
+    line-height: 1.3;
+    @media (min-width: 768px) {
+      font-size: 30px;
+    }
+  }
+
+  h3 {
+    margin-top: 1.5em;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    @media (min-width: 768px) {
+      font-size: 24px;
+    }
+  }
+
+  h2 + *,
+  h3 + * {
+    margin-top: 0.75em;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 24px;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  li::marker {
+    color: var(--color-text-subtle);
+  }
+
+  blockquote {
+    border-inline-start: 2px solid var(--color-border-strong);
+    padding-inline-start: 24px;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0 4px;
+  }
+
+  /* Images and captions */
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+  figcaption {
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-subtle);
+  }
+
+  /* Tables scroll inside their own wrapper, never the page. */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: start;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  tr + tr td {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Block-level elements get their own, larger rhythm. */
+  > .code-block,
+  > figure,
+  > .table-scroll {
+    margin-block: 32px;
+  }
+}
+
+.code-block {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 24px;
+
+  pre {
+    overflow-x: auto;
+    padding: 16px;
+    tab-size: 2;
+    /* Long lines scroll, they never wrap. */
+    white-space: pre;
+  }
+}
+
+/* Focus ring on the dark code surface needs a lighter colour to stay visible. */
+.code-block :focus-visible {
+  outline-color: var(--color-code-keyword);
+}
