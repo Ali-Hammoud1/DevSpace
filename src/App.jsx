@@ -1,8 +1,19 @@
-import HomePage from '@/pages/HomePage'
+import {  RouterProvider } from "react-router";
+import { router } from '@/routes'
+// import Preview from '@/Preview'
 
-// Phase 1: static UI only. React Router connects the pages in Phase 2.
+
 function App() {
-  return <HomePage />
+  // return <HomePage />
+  // return <Preview />
+  return (
+      <RouterProvider router={router} />
+
+  )
+
+  
+
+  
 }
 
 export default App
