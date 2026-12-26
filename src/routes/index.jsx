@@ -15,14 +15,17 @@ import TagPage from "@/pages/TagPage";
 import WritePage from "@/pages/WritePage";
 
 
+
+
+
 export const router = createBrowserRouter([
   { path: '/', element: <HomePage /> },
   { path: '/explore', element: <ExplorePage /> },
-  { path: '/articles', element: <ArticlePage /> },
+  { path: '/articles/:slug', element: <ArticlePage /> },
   { path: '/write', element: <WritePage /> },
-  { path: '/articles/edit', element: <EditArticlePage /> },
-  { path: '/tags', element: <TagPage /> },
-  { path: '/authors', element: <AuthorPage /> },
+  { path: '/write/:postId', element: <EditArticlePage /> },
+  { path: '/tags/:tagSlug', element: <TagPage /> },
+  { path: '/u/:username', element: <AuthorPage /> },
   { path: '/dashboard', element: <DashboardPage /> },
   { path: '/settings', element: <SettingsPage /> },
   { path: '/login', element: <LoginPage /> },
