@@ -8,11 +8,8 @@ import RootLayout from '@/components/layout/RootLayout'
 import { ChevronDownIcon } from '@/components/ui/Icons'
 import { articles } from '@/data/mock'
 import { formatDate } from '@/lib/format'
-
-const article = articles[0]
-const more = articles
-  .filter((a) => a.author.username === article.author.username && a !== article)
-  .slice(0, 2)
+import { useParams } from 'react-router'
+import NotFoundPage from '@/pages/NotFoundPage'
 
 const toc = [
   { id: 'what-is-a-closure', label: 'What a closure actually is', level: 2 },
@@ -25,6 +22,19 @@ const toc = [
 ]
 
 export default function ArticlePage() {
+  const { slug } = useParams()
+  const article = articles.find((a) => a.slug === slug)
+  if (!article) {
+    return <NotFoundPage />
+  }
+  const more = articles
+    .filter(
+      (a) =>
+        a.author.username === article.author.username &&
+        a.slug !== article.slug,
+    )
+    .slice(0, 2)
+
   return (
     <RootLayout>
       <article>
